@@ -55,19 +55,18 @@ input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-    background-color: rgb(0,0,0);
-    border: 1px solid rgb(0,0,0);
+    background-color: #00AF00;
+    border: 1px solid rgb(0, 131, 0);
     cursor: pointer;
     position: relative;
 }
 
 /* Change the background color when checkbox is checked */
 input[type="checkbox"]:checked {
-    background-color: #00AF00;
-    border: 1px solid #00AF00;
+    background-color: rgb(255,182,66);
+    border: 1px solid rgb(200,140,40);
 }
 
-/* Add a check mark when checked */
 input[type="checkbox"]:checked::after {
     content: "";
     position: absolute;
