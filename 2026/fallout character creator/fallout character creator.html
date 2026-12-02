@@ -47,7 +47,7 @@ function get_url_id(){
     <p>Remaining points to spend: <span id="points-left">5</span></p>
   </header>
   <main>
-    <div class="left-panel">
+    <div class="left panel">
       <table>
         <tr>
           <td onclick = "change_image('ST')">Strength</td>
@@ -75,9 +75,9 @@ function get_url_id(){
         </tr>
         <tr>
           <td onclick = "change_image('IN')">Intelligence</td>
-          <td><button onclick="minus_sign('IN')">-</button></td>
+          <td><button onclick="change_in('-')">-</button></td>
           <td id="IN">5</td>
-          <td><button onclick="plus_sign('IN')">+</button></td>
+          <td><button onclick="change_in('+')">+</button></td>
         </tr>
         <tr>
           <td onclick = "change_image('AG')">Agility</td>
@@ -93,34 +93,35 @@ function get_url_id(){
         </tr>
       </table>
     </div>
-    <div class="right-panel">
+    <div class="right panel">
       <img src="../fallout character creator/assets/pipboy thumbs up.jpg" class="center-image">
       <!--//for whatever reason the picutes are not loading. brute force attempt style="display: none;
       <img src="../fallout character creator/assets/ST.png" class="center-image">
       <img src="../fallout character creator/assets/PE.png" class="center-image">
       <img src="../fallout character creator/assets/IN.png" class="center-image">-->
-      <p>Welcome to the Fallout character creator. </p>
     </div>
   </main>
   <footer>
+    <p class="main-text">Welcome to the Fallout character creator. </p>
+    <br>
+    <br>
     <!--Maybe put stats in a grid? Looks ugly atm-->
-    <p><span class="left">HP <span class="hp">30</span>/<span class="hp">30</span></span>   
+    <p><span>HP <span class="hp">30</span>/<span class="hp">30</span></span>
+      <span class="middle">Increase per level <span id="hp-lvl">4</span>
       <span class="middle">AP <span class="ap">7</span>/<span class="ap">7</span></span>
-      <span class="middle">Effective Range <span id="effective-range">25</span></span>
       <br>
       <span class="middle">Carry Weight <span id="carry-weight">150</span></span>
-      <span class="middle">Unarmed Damage Bonus <span id="unarmed-damage-bonus">1</span></span>
-      <span class="middle">Sequence <span id="sequence">10</span></span>
-      <br>
-      <span class="middle">Healing Rate <span id="heal-rate">2</span></span>
+      <span class="middle">Critical hit chance <span id="crit-chance">5</span></span>
+      <span class="middle">Effective Range <span id="effective-range">25</span></span>
+      <span class="middle">Healing Rate per hour <span id="heal-rate">2</span></span>
+      <span class="middle">Perk points per Level <span id="perk-points">15</span></span>
       <span class="middle">Poison Resistance <span id="poison-resist">25</span></span>
       <span class="middle">Radiation Resistance <span id="rad-resist">10</span></span>
+      <span class="middle">Sequence <span id="sequence">10</span></span>
+      <span class="middle">Unarmed Damage Bonus <span id="unarmed-damage-bonus">1</span></span>
       <br>
-      <span class="middle">Critical hit chance <span id="crit-chance">5</span></span>
-      <button type="button" class="right" 
-      onclick=next_page()>
+      <button type="button" onclick=next_page()>Next</button>
       <!--"location.href='../fallout character creator/assets/stats screen.html'"-->
-        Next</button>
     </p>
   </footer>
 </body>

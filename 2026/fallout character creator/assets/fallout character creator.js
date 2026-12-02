@@ -95,6 +95,17 @@ function change_en(plus_or_minus){
   set_resistance(); //poison, radiation, healing rate
 }//change_en
 
+function change_in(plus_or_minus){
+  if(plus_or_minus == "+"){
+    plus_sign("IN");
+  }
+  else if(plus_or_minus == "-"){
+    minus_sign("IN");
+  }
+  //stats associated with in here
+  set_in(); 
+}
+
 /** change_ag(plus_or_minus)
  * Takes either a + or - and calls plus_sign("AG") or minus_sign("AG"). 
  * Additionally calls set_ap()
@@ -244,11 +255,20 @@ function set_resistance(){
   let poison = endurance * 5;
   let radiation = endurance * 2;
   let heal_rate = Math.floor(endurance/3) + 1;
+  let hp_per_level = Math.floor(endurance/2) + 2;
 
   document.getElementById("poison-resist").innerHTML = poison;
   document.getElementById("rad-resist").innerHTML = radiation;
   document.getElementById("heal-rate").innerHTML = heal_rate;
+  document.getElementById("hp-lvl").innerHTML = hp_per_level;
 }//set_resistance
+
+function set_in(){
+  let intelligence = parseInt(document.getElementById("IN").innerHTML);
+  let perk_points_per_level = intelligence*2 + 5;
+
+  document.getElementById("perk-points").innerHTML = perk_points_per_level;
+}
 
 /**set_crit()
  * sets crit based on LK stat
@@ -318,7 +338,7 @@ function change_text(stat){
     new_text = "Charisma is your ability to charm and convince others. It affects your ability to persuade others and prices when you barter.";
   }
   else if(stat == "IN"){
-    new_text = "Intelligence is the measure of your book and street smarts. It affects your experience points earned each level, energy weapons and medical skills";
+    new_text = "Intelligence is the measure of your book and street smarts. It affects your perk points earned each level, energy weapons and medical skills";
   }
   else if(stat == "AG"){
     new_text = "Agility is a measure of your overall finesse and reflexes. It affects your Action Points, light weapons and your ability to sneak.";
@@ -327,6 +347,6 @@ function change_text(stat){
     new_text = "Luck is a measure of your general good fortune. It affects crit hits, traps/mines and gambling";
   }
 
-  document.querySelector(".right-panel p").innerHTML = new_text;
-  //document.getElementsByClassName("right-panel")[0].getElementsByTagName("p")[0].innerHTML = new_text;
+  document.querySelector("footer p.main-text").innerHTML = new_text;
+  //document.getElementsByClassName("main-text")[0].innerHTML = new_text;
 }//change_text
